@@ -3,7 +3,7 @@ INSERT INTO customers(name, email, address) VALUES
     ('Empower Lab' , 'rakesh@empower.in' , 'Kolkata'),
     ('Metro Tool' , 'orders@metrotools.in' , 'Mumbai');
 
-INSERT INTO product(code, name, price, stock) VALUES   
+INSERT INTO products(code, name, price, stock) VALUES   
     ('BRK-19' , 'Steel L-Bracket 19mm' ,100 , 200),
     ('HNG-35' , 'Hinge 35mm',70 , 120),
     ('BRK-35' , 'Steel K-Brackets 35mm' ,180 , 80),
