@@ -1,39 +1,54 @@
 [
     {
+        "_comment": "Test covers --- existing customer, with only one requested items matching DB and stock",
+        "id":"order_0",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200}
+            ],
+            "decision" : "draft_order",
+            "assume_stock" : {
+                "Steel L-Bracket 19mm" : 500
+            }
+        }
+    },
+    {
+        "_comment": "Test covers --- existing customer, with only one requested items matching name but not matching stock in DB",
         "id":"order_1",
         "from": "ravi@saktifab.in",
-        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm to our Pune plant",
         "expected": {
             "customer" : "Shakti Fab",
             "items" : [
-                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
-                {"product": "Hinge 35mm" , "quantity" : 50}
-            ],
-            "decision" : "draft_order",
-            "assume_stock" : {
-                "Steel L-Bracket 19 mm" : 500,
-                "Hinge 35mm" : 100
-            }
-        }
-    },
-    {
-        "id":"order_2",
-        "from": "ravi@saktifab.in",
-        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
-        "expected": {
-            "customer" : "Shakti Fab",
-            "items" : [
-                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
-                {"product": "Hinge 35mm" , "quantity" : 50}
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200}
             ],
             "decision" : "flag_for_human",
             "assume_stock" : {
-                "Steel L-Bracket 19 mm" : 10,
-                "Hinge 35mm" : 100
+                "Steel L-Bracket 19mm" : 120
             }
         }
     },
     {
+        "_comment": "Test covers --- existing customer, with only one requested items not matching the naming in DB",
+        "id":"order_2",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Braket 19mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200}
+            ],
+            "decision" : "flag_for_human",
+            "assume_stock" : {
+                "Steel L-Bracket 19mm" : 500
+            }
+        }
+    },
+    {
+        "_comment": "Test covers --- existing customer, with requested both items matching names and stocks in DB (T/T)",
         "id":"order_3",
         "from": "ravi@saktifab.in",
         "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
@@ -43,58 +58,118 @@
                 {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
                 {"product": "Hinge 35mm" , "quantity" : 50}
             ],
-            "decision" : "flag_for_human",
+            "decision" : "draft_order",
             "assume_stock" : {
-                "Steel L-Bracket 19 mm" : 1000,
-                "Hinge 35mm" : 10
+                "Steel L-Bracket 19mm" : 500,
+                "Hinge 35mm" : 100
             }
         }
     },
     {
+        "_comment": "Test covers --- existing customer, with requested both items matching names but not stocks in DB (T/F)",
         "id":"order_4",
         "from": "ravi@saktifab.in",
-        "email": "Hi, this is Ravi from Shakti Fab. Please send 111 Steel L-Brcket 19mm and 50 Hinge 35mm to our Pune plant",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
         "expected": {
             "customer" : "Shakti Fab",
             "items" : [
                 {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
                 {"product": "Hinge 35mm" , "quantity" : 50}
             ],
-            "decision" : "draft_order",
+            "decision" : "flag_for_human",
             "assume_stock" : {
-                "Steel L-Bracket 19 mm" : 1000,
+                "Steel L-Bracket 19mm" : 10,
+                "Hinge 35mm" : 100
+            }
+        }
+    },
+    {
+        "_comment": "Test covers --- existing customer, with requested both items matching names but not stocks in DB(F/T)",
+        "id":"order_5",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+                {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
+                {"product": "Hinge 35mm" , "quantity" : 50}
+            ],
+            "decision" : "flag_for_human",
+            "assume_stock" : {
+                "Steel L-Bracket 19mm" : 1000,
                 "Hinge 35mm" : 10
             }
         }
     },
     {
-        "id":"order_2",
-        "from": "rakesh@empower.in",
-        "email": "Hi, this is Rakesh from Empower Lab. Please send 200 Steel L-Bracket 19mm and 50 hinges 35mm to our Pune plant",
+        "_comment": "Test covers --- existing customer, with requested both items matching names but not stocks in DB(F/F)",
+        "id":"order_6",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Steel L-Bracket 19mm and 50 Hinge 35mm to our Pune plant",
         "expected": {
-            "customer" : "Empower Lab",
+            "customer" : "Shakti Fab",
             "items" : [
                 {"product": "Steel L-Bracket 19mm" , "quantity" : 200},
                 {"product": "Hinge 35mm" , "quantity" : 50}
             ],
-            "decision" : "draft_order"
+            "decision" : "flag_for_human",
+            "assume_stock" : {
+                "Steel L-Bracket 19mm" : 100,
+                "Hinge 35mm" : 10
+            }
         }
     },
     {
-        "id":"order_3",
-        "from": "orders@metrotools.in",
-        "email": "Hi, this is Michael Cunningham from Lonergan. Please send steel L brackets and 50 hinges 35mm to our Pune plant",
+        "_comment": "Test covers --- existing customer, with requested items not present in DB",
+        "id":"order_7",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send 200 Hammers",
         "expected": {
-            "customer" : "Lonergan",
+            "customer" : "Shakti Fab",
             "items" : [
-                {"product": "Steel L-Bracket 19mm" , "quantity" : 0},
-                {"product": "Hinge 35mm" , "quantity" : 50}
+                {"product": "Hammers" , "quantity" : 200}
+            ],
+            "decision" : "flag_for_human"
+        }
+    },
+    {
+        "_comment": "Test covers --- existing customer, with requested items name matching in DB but quantity not mentioned",
+        "id":"order_8",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Please send Steel L-Bracket 19mm",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
             ],
             "decision" : "flag_for_human",
             "assume_stock" : {
-                "Steel L-Bracket 19 mm" : 500,
-                "Hinge 35mm" : 100
+                "Steel L-Bracket 19mm" : 100,
+                "Hinge 35mm" : 10
             }
+        }
+    },
+    {
+        "_comment": "Test covers --- email which is not an order",
+        "id":"order_9",
+        "from": "ravi@saktifab.in",
+        "email": "Hi, this is Ravi from Shakti Fab. Let us know a suitable time we can connect for discussion of the order",
+        "expected": {
+            "customer" : "Shakti Fab",
+            "items" : [
+            ],
+            "decision" : "flag_for_human"
+        }
+    },
+    {
+        "_comment": "Test covers --- customer does not match DB",
+        "id":"order_10",
+        "from": "lakshya@pathsystems.in",
+        "email": "Hi, this is Lakshya from Path.Please send 200 Steel L-Bracket 19mm to our Pune plant",
+        "expected": {
+            "customer" : "",
+            "items" : [
+            ],
+            "decision" : "flag_for_human"
         }
     }
 ]

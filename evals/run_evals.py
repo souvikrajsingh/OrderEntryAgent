@@ -16,9 +16,12 @@ DB_URL = os.getenv("DATABASE_URL")
 HERE = os.path.dirname(__file__)
 
 
-def reset_orders():
+def reset_db():
+    with open(os.path.join(HERE , ".." , "db" , "seed.sql")) as f:
+        seed_sql = f.read()
     with psycopg.connect(DB_URL) as conn:
-        conn.execute("TRUNCATE order_items, orders RESTART IDENTITY")
+        conn.execute("TRUNCATE order_items, orders, products, customers RESTART IDENTITY CASCADE")
+        conn.execute(seed_sql)
 
 
 def get_saved_order():
@@ -41,6 +44,8 @@ def get_saved_order():
 
 def check(expected, saved):
     if saved is None:
+        if expected["decision"] == "flag_for_human":
+            return []
         return ["no order was created"]
     problems = []
     if saved["customer"] != expected["customer"]:
@@ -54,12 +59,23 @@ def check(expected, saved):
     return problems
 
 
+def apply_stock(assume_stock):
+    with psycopg.connect(DB_URL) as conn:
+        for name , quantity in assume_stock.items():
+            result = conn.execute(
+                "UPDATE products SET stock = %s WHERE name = %s",
+                (quantity, name),
+            )
+            if result.rowcount == 0:
+                raise ValueError(f"assume_stock: no product named '{name}'")
+
 with open(os.path.join(HERE, "test_cases.json")) as f:
     test_cases = json.load(f)
 
 passed = 0
 for case in test_cases:
-    reset_orders()
+    reset_db()
+    apply_stock(case["expected"].get("assume_stock", {}))
     run_agent(f"From: {case['from']}\n\n{case['email']}")
     problems = check(case["expected"], get_saved_order())
 
