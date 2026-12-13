@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="975" viewBox="0 0 1640 975" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1640" height="975" fill="#ffffff"/>
+
+  <text x="40" y="48" font-size="26" font-weight="bold" fill="#1f1f1f">OrderEntryAgent architecture</text>
+
+  <!-- read-only route from app to Neon -->
+  <path d="M190 112 V96 H1578 V425 H1564" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="900" y="90" text-anchor="middle" font-size="12" fill="#666">read-only queries: sidebar tables and the saved order</text>
+
+  <!-- Live demo container -->
+  <rect x="40" y="112" width="300" height="330" rx="12" fill="#ffffff" stroke="#999" stroke-dasharray="6 4"/>
+  <text x="58" y="136" font-size="13" font-weight="bold" fill="#444">Live demo (Streamlit Community Cloud)</text>
+  <rect x="58" y="150" width="264" height="276" rx="8" fill="#F5F4EF" stroke="#888"/>
+  <text x="190" y="176" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f1f1f">Streamlit UI</text>
+  <text x="190" y="196" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#444">app.py</text>
+  <text x="74" y="226" font-size="12.5" fill="#333">• Sidebar: customers and products</text>
+  <text x="84" y="244" font-size="12.5" fill="#333">loaded live from the database</text>
+  <text x="74" y="270" font-size="12.5" fill="#333">• Example picker: 6 scenarios</text>
+  <text x="74" y="296" font-size="12.5" fill="#333">• Sender and email inputs</text>
+  <text x="74" y="322" font-size="12.5" fill="#333">• Agent steps: one panel per tool</text>
+  <text x="74" y="348" font-size="12.5" fill="#333">• Saved order: read back from the</text>
+  <text x="84" y="366" font-size="12.5" fill="#333">database, draft vs flagged</text>
+  <text x="74" y="392" font-size="12.5" fill="#333">• Agent reply to the customer</text>
+
+  <!-- Eval harness container -->
+  <rect x="40" y="482" width="300" height="290" rx="12" fill="#ffffff" stroke="#999" stroke-dasharray="6 4"/>
+  <text x="58" y="506" font-size="13" font-weight="bold" fill="#444">Eval harness (runs locally)</text>
+  <rect x="58" y="520" width="264" height="52" rx="8" fill="#F5F4EF" stroke="#888"/>
+  <text x="190" y="542" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f1f1f">Test cases</text>
+  <text x="190" y="561" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#444">evals/test_cases.json</text>
+  <line x1="190" y1="572" x2="190" y2="590" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="58" y="594" width="264" height="162" rx="8" fill="#F5F4EF" stroke="#888"/>
+  <text x="190" y="616" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#444">evals/run_evals.py</text>
+  <text x="72" y="642" font-size="12.5" fill="#333">1  reset_db(): reload seed.sql</text>
+  <text x="72" y="664" font-size="12.5" fill="#333">2  apply_stock(): per-case stock</text>
+  <text x="72" y="686" font-size="12.5" fill="#333">3  run_agent(sender, email)</text>
+  <text x="72" y="708" font-size="12.5" fill="#333">4  get_saved_order(): JOIN read-back</text>
+  <text x="72" y="730" font-size="12.5" fill="#333">5  check() → PASS / FAIL / score</text>
+
+  <!-- entry arrows into agent -->
+  <path d="M322 200 H436" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="361" y="192" text-anchor="middle" font-size="11" fill="#666">run_agent()</text>
+  <path d="M322 686 H398" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="362" y="678" text-anchor="middle" font-size="11" fill="#666">run_agent()</text>
+
+  <!-- Agent container -->
+  <rect x="400" y="112" width="440" height="660" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="620" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#0C447C">Agent loop · agents/agent.py</text>
+  <text x="620" y="160" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#185FA5">run_agent(sender_email, email_body)</text>
+
+  <g font-size="12" fill="#0C447C">
+    <rect x="440" y="176" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="198" text-anchor="middle" font-size="13.5" font-weight="bold">1 · Verify the sender in code</text>
+    <text x="620" y="218" text-anchor="middle">find_customer(sender) · unknown sender → stop</text>
+
+    <rect x="440" y="264" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="286" text-anchor="middle" font-size="13.5" font-weight="bold">2 · Build the messages</text>
+    <text x="620" y="306" text-anchor="middle">system prompt + "Verified customer" + email</text>
+
+    <rect x="440" y="352" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="374" text-anchor="middle" font-size="13.5" font-weight="bold">3 · Ask the model</text>
+    <text x="620" y="394" text-anchor="middle" font-family="Menlo, monospace">chat(messages, TOOLS)</text>
+
+    <rect x="440" y="440" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="462" text-anchor="middle" font-size="13.5" font-weight="bold">4 · Any tool calls?</text>
+    <text x="620" y="482" text-anchor="middle">no → return {reply, steps}</text>
+
+    <rect x="440" y="528" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="550" text-anchor="middle" font-size="13.5" font-weight="bold">5 · Run the requested tools</text>
+    <text x="620" y="570" text-anchor="middle" font-family="Menlo, monospace">TOOL_FUNCTIONS[name](**args)</text>
+
+    <rect x="440" y="616" width="360" height="56" rx="8" fill="#ffffff" stroke="#185FA5"/>
+    <text x="620" y="638" text-anchor="middle" font-size="13.5" font-weight="bold">6 · Record and send back</text>
+    <text x="620" y="658" text-anchor="middle">steps.append(...) · add a "tool" message</text>
+  </g>
+  <g stroke="#185FA5" stroke-width="1.4" fill="none">
+    <line x1="620" y1="232" x2="620" y2="260" marker-end="url(#a)"/>
+    <line x1="620" y1="320" x2="620" y2="348" marker-end="url(#a)"/>
+    <line x1="620" y1="408" x2="620" y2="436" marker-end="url(#a)"/>
+    <line x1="620" y1="496" x2="620" y2="524" marker-end="url(#a)"/>
+    <line x1="620" y1="584" x2="620" y2="612" marker-end="url(#a)"/>
+    <path d="M440 644 H418 V380 H436" marker-end="url(#a)"/>
+  </g>
+  <text x="620" y="704" text-anchor="middle" font-size="12.5" fill="#185FA5">↻ back to step 3 · at most 10 rounds (max_steps)</text>
+  <text x="620" y="740" text-anchor="middle" font-size="12" fill="#185FA5">returns {"reply": ..., "steps": [...]}</text>
+
+  <!-- LLM wrapper -->
+  <rect x="900" y="176" width="300" height="80" rx="8" fill="#F5F4EF" stroke="#888"/>
+  <text x="1050" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f1f1f">LLM wrapper</text>
+  <text x="1050" y="228" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#444">agents/llm.py · chat()</text>
+  <text x="1050" y="246" text-anchor="middle" font-size="11.5" fill="#666">the only file that knows the provider</text>
+  <path d="M800 380 H850 V216 H896" fill="none" stroke="#555" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Groq -->
+  <rect x="1270" y="176" width="290" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="1415" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#085041">Groq API</text>
+  <text x="1415" y="228" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#0F6E56">openai/gpt-oss-120b</text>
+  <text x="1415" y="246" text-anchor="middle" font-size="11.5" fill="#0F6E56">tool calling</text>
+  <path d="M1200 216 H1266" fill="none" stroke="#555" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Tools container -->
+  <rect x="900" y="330" width="300" height="442" rx="12" fill="#ffffff" stroke="#888"/>
+  <text x="1050" y="356" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f1f1f">Tools · agents/tools.py</text>
+  <g font-size="12" fill="#333">
+    <rect x="918" y="370" width="264" height="80" rx="8" fill="#F5F4EF" stroke="#888"/>
+    <text x="1050" y="392" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="bold" fill="#1f1f1f">find_customer</text>
+    <text x="1050" y="412" text-anchor="middle">strip + lowercase, must contain "@"</text>
+    <text x="1050" y="430" text-anchor="middle">called by run_agent in step 1</text>
+
+    <rect x="918" y="462" width="264" height="74" rx="8" fill="#F5F4EF" stroke="#888"/>
+    <text x="1050" y="484" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="bold" fill="#1f1f1f">match_product</text>
+    <text x="1050" y="504" text-anchor="middle">Postgres full-text search on name</text>
+    <text x="1050" y="522" text-anchor="middle">returns count: 0 / 1 / many</text>
+
+    <rect x="918" y="548" width="264" height="58" rx="8" fill="#F5F4EF" stroke="#888"/>
+    <text x="1050" y="570" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="bold" fill="#1f1f1f">check_stock</text>
+    <text x="1050" y="590" text-anchor="middle">enough = stock ≥ quantity</text>
+
+    <rect x="918" y="618" width="264" height="138" rx="8" fill="#F5F4EF" stroke="#888"/>
+    <text x="1050" y="640" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="bold" fill="#1f1f1f">create_order</text>
+    <text x="1050" y="662" text-anchor="middle">refuses: unknown customer</text>
+    <text x="1050" y="680" text-anchor="middle">refuses: empty item list</text>
+    <text x="1050" y="704" text-anchor="middle">one transaction:</text>
+    <text x="1050" y="722" text-anchor="middle">orders row + order_items rows</text>
+  </g>
+  <path d="M800 556 H896" fill="none" stroke="#555" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Database container -->
+  <rect x="1270" y="330" width="290" height="442" rx="12" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="1415" y="356" text-anchor="middle" font-size="15" font-weight="bold" fill="#085041">PostgreSQL</text>
+  <g font-size="12" fill="#0F6E56">
+    <rect x="1288" y="370" width="254" height="104" rx="8" fill="#ffffff" stroke="#0F6E56"/>
+    <text x="1415" y="394" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">Neon (cloud)</text>
+    <text x="1415" y="416" text-anchor="middle">used by the live app</text>
+    <text x="1415" y="436" text-anchor="middle">URL stored in Streamlit secrets</text>
+    <text x="1415" y="456" text-anchor="middle">fake data only</text>
+
+    <rect x="1288" y="490" width="254" height="96" rx="8" fill="#ffffff" stroke="#0F6E56"/>
+    <text x="1415" y="514" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">Local Postgres</text>
+    <text x="1415" y="536" text-anchor="middle">development and evals</text>
+    <text x="1415" y="556" text-anchor="middle">reset before every eval case</text>
+
+    <rect x="1288" y="602" width="254" height="154" rx="8" fill="#ffffff" stroke="#0F6E56"/>
+    <text x="1415" y="626" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">Same schema in both</text>
+    <text x="1415" y="650" text-anchor="middle" font-family="Menlo, monospace">customers</text>
+    <text x="1415" y="668" text-anchor="middle" font-family="Menlo, monospace">products</text>
+    <text x="1415" y="686" text-anchor="middle" font-family="Menlo, monospace">orders → customers</text>
+    <text x="1415" y="704" text-anchor="middle" font-family="Menlo, monospace">order_items → orders, products</text>
+    <text x="1415" y="730" text-anchor="middle">built from db/schema.sql</text>
+    <text x="1415" y="746" text-anchor="middle">and db/seed.sql</text>
+  </g>
+  <path d="M1200 556 H1266" fill="none" stroke="#555" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1233" y="547" text-anchor="middle" font-size="11" fill="#666">SQL</text>
+
+  <!-- eval route to local DB -->
+  <path d="M190 772 V790 H1600 V538 H1564" fill="none" stroke="#888" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#a)"/>
+  <text x="900" y="808" text-anchor="middle" font-size="12" fill="#666">evals reset the local database, set stock per case and read back the saved order</text>
+
+  <!-- Legend -->
+  <text x="40" y="860" font-size="14" font-weight="bold" fill="#1f1f1f">Key</text>
+  <line x1="40" y1="886" x2="80" y2="886" stroke="#555" stroke-width="1.4"/>
+  <text x="90" y="890" font-size="12.5" fill="#444">call made while the agent runs</text>
+  <line x1="40" y1="912" x2="80" y2="912" stroke="#888" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="90" y="916" font-size="12.5" fill="#444">direct database access outside the agent</text>
+  <rect x="40" y="930" width="18" height="18" rx="3" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="68" y="944" font-size="12.5" fill="#444">core agent logic</text>
+  <rect x="200" y="930" width="18" height="18" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="228" y="944" font-size="12.5" fill="#444">external services and data</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3OTYxNWExZS0yMDFiLTQyZTktYmEyYS1lNzJlMzFkMzMzODMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPjBM6is00dPQLv8/RaejDsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNjg1YWJlMS1jNTkwLTRkOWMtYmY4MS1lMGIwYmZmNmU5YjVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNog10uWv0z2rK1fvgqtRm67gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggEDIyPLITQMlCpoH+QZ+gM1c99+0fvrD/AYPiVClgtzikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaB1Q9CgDRoO7igbxL+/dpsAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAb85IE+uo5rrQOwSMyAdFKW1DI/RYY0JSnFqAkoTEsnZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTTRZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc5NjE1YTFlLTIwMWItNDJlOS1iYTJhLWU3MmUzMWQzMzM4My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjE0YjQ1ODIyLWYyZDEtNDUxYS04YTQ3LTVlMTlkMDY4ZGI4MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAQMjI8shNAyUKmgf5Bn6AzVz337R++sP8Bg+JUKWC3OKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg41+0KTI0/gkx7/ExdZPo+tHB5F2Jumodfze+L7WjJ6iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggCEZNibMyvT0+hT8Kf/e8GpjZqJrLP4s2Rou2K1nVfdF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI7bw6KyuoWNuAeIqmp4vx7bRuLPJR423mFIOu6Se85hloW9wqt2jYD4LsfKPJ6Xx7gXWwNCeIXwxSO29t6ZWsA=</c2pa:manifest></metadata></svg>
