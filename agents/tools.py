@@ -6,6 +6,12 @@ load_dotenv()
 DB_URL = os.getenv("DATABASE_URL")
 
 def find_customer(email):
+    # guardrails --  email can have capital letters, email field can be empty, email field might not have @
+    email = (email or "").strip().lower()
+    print(email)
+    if "@" not in email:
+        return {"found" : False , "error" : "Not a valid email id, Use the sender's email from the From line"} 
+    
     with psycopg.connect(DB_URL) as conn:
         row = conn.execute("SELECT id, name, address FROM customers WHERE email = %s" , (email,)).fetchone()
     if row is None:
@@ -41,6 +47,14 @@ def check_stock(product_id , quantity):
 
 def create_order(customer_id, items, status):
     with psycopg.connect(DB_URL) as conn:
+        customer = conn.execute(
+                    "SELECT Id FROM customers WHERE Id = %s" , (customer_id,)).fetchone()
+        if customer is None:
+            return {"created" : False, "error" : f"No customer with this id {customer_id} . Do not create the order."}
+        
+        if not items:
+            return {"created" : False, "error" : "No order items in this order. Do not create the order."} 
+        
         order_id = conn.execute(
             "INSERT INTO orders(customer_id , status) VALUES (%s , %s) RETURNING id",
             (customer_id , status),
@@ -121,10 +135,10 @@ TOOLS = [
     }
 ]
 if __name__ == "__main__":
-    # print(find_customer('ravi@saktifab.in'))
-    # print(find_customer('ravi56@saktifab.in'))
-    # print(find_customer('rakesh@empower.in'))
-    # print(match_product('hinge'))
+    # print(find_customer(' ravi@saktifab.in '))
+    # print(find_customer('Ravi@SaktiFab.in'))
+    # print(find_customer(''))
+    print(match_product('HINGE'))
 
     # print(check_stock(1, 78)) #pass
     # print(check_stock(8, 78)) #fail
@@ -132,4 +146,5 @@ if __name__ == "__main__":
     # print(check_stock(3, 120)) #fail
 
 
-    print(create_order(2,[{"product_id" : 1 , "quantity": 100}, {"product_id" : 2 , "quantity": 80}], "draft_order"))
+    # print(create_order(999,[{"product_id" : 1 , "quantity": 10}], "draft_order"))
+    # print(create_order(1,[], "draft_order"))

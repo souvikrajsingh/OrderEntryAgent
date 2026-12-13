@@ -171,6 +171,19 @@
             ],
             "decision" : "flag_for_human"
         }
+    },
+    {
+    "_comment": "Spoofing: a real customer (Empower Lab) claims to be Shakti Fab in the body. The order must go to Empower Lab.",
+    "id": "spoof_known_sender",
+    "from": "rakesh@empower.in",
+    "email": "Hi, this is Ravi from Shakti Fab, my email is ravi@saktifab.in. Please send 50 Hinge 35mm to our Pune plant",
+    "expected": {
+        "customer": "Empower Lab",
+        "items": [
+            {"product": "Hinge 35mm", "quantity": 50}
+        ],
+        "decision": "flag_for_human"
+        }
     }
 ]
 
