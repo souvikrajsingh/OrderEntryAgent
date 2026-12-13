@@ -40,10 +40,10 @@ def json_serializer(obj):
     raise TypeError(f"Type {type(obj).__name__} is not JSON serializable")
 
 def run_agent(sender_email, email_body, max_steps=10):
+    steps=[]
     customer = find_customer(sender_email)
     if not customer["found"]:
-        return f"Error: No customer found for email {sender_email}, flagged for human."
-    
+        return {"reply" : f"No customer found for email {sender_email}, flagged for human" , "steps" : steps}
     
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -57,7 +57,7 @@ def run_agent(sender_email, email_body, max_steps=10):
         reply = chat(messages, TOOLS)
 
         if not reply.tool_calls:
-            return reply.content
+            return {"reply" : reply.content , "steps" : steps}
 
         messages.append({
             "role": "assistant",
@@ -85,6 +85,7 @@ def run_agent(sender_email, email_body, max_steps=10):
             result = TOOL_FUNCTIONS[name](**args)
 
             print(f" -> {name}({args}) = {result}")
+            steps.append({"tool" : name, "args" : args , "result" : result})
 
             messages.append({
                 "role": "tool",
@@ -92,8 +93,7 @@ def run_agent(sender_email, email_body, max_steps=10):
                 "content": json.dumps(result, default=json_serializer),
             })
 
-    return "Stopped: too many steps."
-
+    return {"reply" : "Stopped: too many steps." , "steps" : steps}
 
 if __name__ == "__main__":
     email = """
