@@ -76,7 +76,7 @@ passed = 0
 for case in test_cases:
     reset_db()
     apply_stock(case["expected"].get("assume_stock", {}))
-    run_agent(f"From: {case['from']}\n\n{case['email']}")
+    run_agent(case["from"], case["email"])
     problems = check(case["expected"], get_saved_order())
 
     if problems:

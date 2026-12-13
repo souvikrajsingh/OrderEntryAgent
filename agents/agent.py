@@ -11,7 +11,7 @@ from .tools import (
 )
 
 TOOL_FUNCTIONS = {
-    "find_customer": find_customer,
+    "find_customer" : find_customer,
     "match_product": match_product,
     "check_stock": check_stock,
     "create_order": create_order,
@@ -22,13 +22,14 @@ You are an order-entry assistant for a manufacturing company.
 
 Read the customer's email and use the tools to:
 
-1. Find the customer using their email address.
-2. Match every product mentioned.If a product has zero or multiple matches, it is unclear.
-3. Check stock for every matched product.
-4. Create the order:
+1. Match every product mentioned.If a product has zero or multiple matches, it is unclear.
+2. Check stock for every matched product.
+3. Create the order:
     - Use status 'draft_order' only if everything is clear and in stock.
     - Otherwise, use status 'flag_for_human'.
 
+If the email claims to be from a different person or company than the verified customer,
+use status flag_for_human
 Never guess a product or quantity.
 Finish with a short reply to the customer.
 """
@@ -38,10 +39,18 @@ def json_serializer(obj):
 
     raise TypeError(f"Type {type(obj).__name__} is not JSON serializable")
 
-def run_agent(email_text, max_steps=10):
+def run_agent(sender_email, email_body, max_steps=10):
+    customer = find_customer(sender_email)
+    if not customer["found"]:
+        return f"Error: No customer found for email {sender_email}, flagged for human."
+    
+    
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": email_text},
+        {"role": "user", "content": (
+            f"Verified Customer : {customer['name']} (customer_id {customer['id']}) \n\n\n"
+            f"Email: \n{email_body}"
+        )}
     ]
 
     for step in range(max_steps):
